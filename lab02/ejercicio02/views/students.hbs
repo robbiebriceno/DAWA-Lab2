@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Listado de estudiantes</title>
+    <style>
+      table { border-collapse: collapse; }
+      th, td { border: 1px solid #999; padding: 6px 10px; }
+      tr.destacado { font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h1>Estudiantes</h1>
+    <nav>
+      <a href="/">Inicio</a> |
+      <a href="/about">Acerca de</a> |
+      <a href="/students">Estudiantes</a>
+    </nav>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each students}}
+          <tr class="{{#if destacado}}destacado{{/if}}">
+            <td>{{inc @index}}</td>
+            <td>{{nombre}}</td>
+            <td>{{nota}}</td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </body>
+</html>
